@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AgentGrade grades any open agentic website against the browser-checkable Stage 1 criteria of the Open Agentic Web MVP spec. Paste a URL, get a readiness score, fixes, and an assistant that explains every check.">
+    <title>AgentGrade · readiness audit for open agentic websites</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <link rel="stylesheet" href="assistant.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#audit">Skip to the audit</a>
+    <header class="top">
+      <a class="brand" href="#top" aria-label="AgentGrade home">
+        <span class="brand-mark" aria-hidden="true">AG</span>
+        <span class="brand-name">Agent<em>Grade</em></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#how">How it works</a>
+        <a href="#history">History</a>
+        <a href="#rulebook">Rulebook</a>
+        <a href="#assistant">Ask AgentGrade</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Open Agentic Web · Stage 1 readiness</p>
+        <h1 id="hero-title">Grade any open agentic website<span class="dot">.</span></h1>
+        <p class="lede">Paste a URL. AgentGrade reads that site's public <code>agent-manifest.json</code> and network file straight from your browser, checks them against the Open Agentic Web MVP spec, and tells you in plain words what to fix. No account, no server, no key needed for the audit.</p>
+
+        <form id="audit-form" class="audit-form" autocomplete="off">
+          <label for="site-url">Agentic website URL</label>
+          <div class="audit-row">
+            <input id="site-url" name="site-url" type="url" inputmode="url" placeholder="https://your-site.example/" maxlength="500" spellcheck="false" required>
+            <button id="run-audit" type="submit">Run audit</button>
+          </div>
+          <p class="examples" id="examples">Try:
+            <button type="button" class="chip" data-url="https://agentgrade.example/">an example domain</button>
+            <button type="button" class="chip" data-url="https://ilyassbourass.github.io/agentgrade/">this site itself</button>
+          </p>
+          <p id="audit-status" class="audit-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div id="report" class="report" aria-live="polite"></div>
+      </section>
+
+      <section id="how" class="how" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>1 · Read the public files</h3>
+            <p>Your browser fetches <code>agent-manifest.json</code>, <code>links.json</code> and the network file the manifest points to — cross-origin, exactly as another agentic site would. No proxy, no upload.</p>
+          </li>
+          <li>
+            <h3>2 · Check against the spec</h3>
+            <p><span id="rulebook-count">20</span> weighted checks mirror the browser-checkable Stage 1 criteria: https, CORS, manifest fields, router, agents, instructions, tool references, grounding, private context and leaked keys.</p>
+          </li>
+          <li>
+            <h3>3 · Fix, re-run, publish</h3>
+            <p>Every finding names its code and a fix. Re-run after a change and compare the two reports. Once a site is yours to show off, publish it to this tab's Community Roll.</p>
+          </li>
+        </ol>
+        <p class="how-note">The judges' Stage 1 check also opens your page in headless Chrome (page.runs, page.grounded, page.asks, page.key). AgentGrade cannot do that for another origin — run <code>conformance/check_site.mjs</code> from <code>cognizant-ai-labs/agentic-web</code> on the public URL before you submit.</p>
+      </section>
+
+      <section id="history" class="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <h2 id="history-title">This tab's audits</h2>
+          <div class="section-actions">
+            <button id="compare-latest" type="button" class="ghost">Compare last two</button>
+            <button id="clear-history" type="button" class="ghost">Clear history</button>
+          </div>
+        </div>
+        <p id="history-empty" class="empty">Nothing yet. Audits you run appear here (kept only in this tab's memory).</p>
+        <ol id="history-list" class="history-list"></ol>
+        <div id="compare-output" class="compare" aria-live="polite"></div>
+
+        <div class="roll" aria-labelledby="roll-title">
+          <h3 id="roll-title">Community Roll</h3>
+          <p class="roll-note">Sites you publish here from an audit. Publishing is irreversible on this page and lasts until the tab closes — this static site has no server.</p>
+          <p id="roll-empty" class="empty">The roll is empty. Ask the assistant to publish an audited site, or say “publish” in the chat.</p>
+          <ol id="roll-list" class="roll-list"></ol>
+        </div>
+      </section>
+
+      <section id="rulebook" class="rulebook" aria-labelledby="rulebook-title">
+        <div class="section-head">
+          <h2 id="rulebook-title">The rulebook</h2>
+          <span class="tag" id="engine-version">engine</span>
+        </div>
+        <p class="rulebook-note">Each code names one check from the Open Agentic Web MVP specification and the official Stage 1 conformance guide. Weight is how much the code counts toward the 0–100 score.</p>
+        <div id="rulebook-list" class="rulebook-list"></div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask AgentGrade</h2>
+        <p>Ask the assistant to audit a URL, explain any check's code or fix, compare your last two audits, or publish an audited site to the Community Roll. It runs on your own LLM provider and key, chosen below.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>AgentGrade · an open agentic website for the Open Agentic Web Challenge · static, no accounts, no analytics. Audits are computed in your browser and kept only in this tab.</p>
+    </footer>
+  </body>
+</html>

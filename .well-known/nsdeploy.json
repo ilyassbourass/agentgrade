@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agentgrade",
+      "front_man": "agentgrade_assistant",
+      "aliases": [
+        "agentgrade",
+        "agentgrade_assistant"
+      ],
+      "url": "agentgrade"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

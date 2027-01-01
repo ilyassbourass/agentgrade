@@ -1,0 +1,80 @@
+{
+  "brand": "AgentGrade Assistant",
+  "networks": [
+    {
+      "name": "agentgrade",
+      "front_man": "agentgrade_assistant",
+      "hocon": "./agentgrade.network.json",
+      "description": "Ask AgentGrade to audit any public open agentic website, explain a check or fix, compare audits, or publish an audited site to the Community Roll.",
+      "tags": [
+        "agentified-website",
+        "audit",
+        "conformance"
+      ],
+      "sample_queries": [
+        "Audit https://ilyassbourass.github.io/agentgrade/ and tell me what to fix.",
+        "What does M2 mean, and how do I fix a manifest that other sites cannot read?",
+        "Compare my last two audits.",
+        "Publish the audited site to the Community Roll."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. AgentGrade reads other sites' public agent files directly from the visitor's browser; it never runs another site's network."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentgrade",
+    "front_man": "agentgrade_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f4c5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentgrade",
+        "front_man": "agentgrade_assistant",
+        "aliases": [
+          "agentgrade",
+          "agentgrade_assistant"
+        ],
+        "url": "agentgrade"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_audit_state",
+      "run_audit",
+      "compare_recent_audits",
+      "publish_to_roll"
+    ]
+  }
+}

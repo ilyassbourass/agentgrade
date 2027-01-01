@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "agentgrade"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
