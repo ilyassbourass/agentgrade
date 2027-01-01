@@ -8,8 +8,8 @@ your voice. Do not show any API key, email, cookie or Devpost/other private tab.
 ## Before you hit record (2 minutes of prep)
 
 1. Open Chrome/Brave in a clean window, 1920×1080, zoom 100%.
-2. Open the live site: **https://ilyassbourass.github.io/agentgrade/** (or local
-   `http://127.0.0.1:8791/` if Pages is not live yet).
+2. Open the live site: **https://ilyassbourass.github.io/agentgrade/** (live since
+   2027-01-01 17:02 UTC; local fallback for development only: `http://127.0.0.1:8791/`).
 3. If you have an Otari or OpenRouter API key (free credits / your own): open
    **Ask AgentGrade → AI model settings**, paste the key there so the assistant is ready.
    Keys are typed into a password field; the recording must not show the value (click

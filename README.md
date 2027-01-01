@@ -58,7 +58,7 @@ Checked with the judges' own script from `cognizant-ai-labs/agentic-web`:
 ```powershell
 # local
 node conformance\check_site.mjs http://127.0.0.1:8791/ --local-site --chrome "C:\Program Files\Google\Chrome\Application\chrome.exe"
-# live (after deploy)
+# live site (this run returned Result: PASS -> tools/conformance_live_PASS.txt)
 node conformance\check_site.mjs https://ilyassbourass.github.io/agentgrade/ --chrome "C:\Program Files\Google\Chrome\Application\chrome.exe"
 ```
 
