@@ -2,11 +2,12 @@
 
 **Open Agentic Web Challenge** entry (Cognizant AI Labs × Mozilla × NANDA/MIT × AWS × UT Austin × AI Commons).
 
-- Live site (after deploy): https://ilyassbourass.github.io/agentgrade/ — GitHub Pages, static,
-  HTTPS, free hosting. The deploy steps in "Deploy" below are run only after a fresh verifier
-  PASS; before that the site runs locally (`http://127.0.0.1:8791/`).
-- Source: this folder (`deploy_repo/` = `site/` contents + `README.md` + `docs/` is what gets
-  published to the public repo `ilyassbourass/agentgrade`)
+- **Live site: https://ilyassbourass.github.io/agentgrade/** — GitHub Pages, static, HTTPS,
+  free hosting. Deployed 2027-01-01 ~17:02 UTC after the fresh-context verifier PASS; the live
+  judges' conformance run then returned **Result: PASS** (`tools/conformance_live_PASS.txt`).
+- Public repo: https://github.com/ilyassbourass/agentgrade — root = contents of `site/` +
+  `README.md` + `docs/` (staged into `deploy_repo/` by the deploy helper). Local source: this
+  folder; local server for development: `http://127.0.0.1:8791/`.
 - Spec + reference runtime: https://github.com/cognizant-ai-labs/agentic-web (Apache-2.0)
 
 AgentGrade turns the judges' own Stage 1 conformance criteria into a tool anyone can use:
@@ -83,6 +84,13 @@ Result on the local run (`tools/conformance_local_2_PASS.txt`, 99 lines, ends wi
 - The page runs its published network on a model, calls a grounded capability
   (`website_get_audit_state` … `website_run_audit`), keeps the visitor's key pointed only at
   the model router, and marks `publish_to_roll` irreversible.
+
+Result on the **live** run against https://ilyassbourass.github.io/agentgrade/ (saved in
+`tools/conformance_live_PASS.txt`, 102 lines, 2027-01-01 17:06 UTC, headless Chrome 159,
+ends with the same `Result: PASS…` line): **PASS** — published-file checks S1, S2 (now PASS
+over HTTPS), M1–M5, L1, N1–N12, F1, R1 all PASS; page checks P1, P3, P6 PASS; P2 INFO (no
+`CONFORMANCE_OTARI_API_KEY`); P4 INFO (same stale-`expectedVersion` refusal of the scripted
+`publish_to_roll` as the local run); P5 WARN (warn-only).
 
 ## Repository layout
 

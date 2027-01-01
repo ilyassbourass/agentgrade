@@ -2,10 +2,12 @@
 
 Deadline: **Mon Jan 11, 2027 08:00 PT = 16:00 UTC**. Do not leave this to the last hour.
 
-Status: the site, texts, docs and screenshots are prepared and unit-tested; the local judges'
-conformance check passes. **Owner actions:** Step 0 (Devpost registration), Step 2 (record +
-upload video), Step 3 (upload screenshots), Step 4/5 (paste fields, submit). **Agent action
-(blocked on verifier PASS):** Step 1 deploy to GitHub Pages + live conformance log.
+Status: the site is **deployed** at https://ilyassbourass.github.io/agentgrade/ (public repo
+https://github.com/ilyassbourass/agentgrade), unit tests 24/24, fresh-context verifier PASS
+(`verdicts/track6_oaw_site_submit_r3.md`), local **and live** judges' conformance PASS
+(`tools/conformance_live_PASS.txt`), screenshots 01–03 captured. **Owner actions remaining:**
+Step 0 (Devpost registration), Step 2 (record + upload video), Step 3 (upload screenshots),
+Step 4/5 (paste fields, submit).
 
 ## Step 0 — Register on Devpost (free, 1 min)
 
@@ -25,9 +27,9 @@ upload video), Step 3 (upload screenshots), Step 4/5 (paste fields, submit). **A
   - https://ilyassbourass.github.io/agentgrade/agentgrade.network.json
   - https://ilyassbourass.github.io/agentgrade/links.json
 - Local conformance log: `open-agentic-web/tools/conformance_local_2_PASS.txt` (PASS).
-- Live conformance log: `open-agentic-web/tools/conformance_live_PASS.txt` (saved after the
-  deploy; must end with `Result: PASS`). If the live URL is still 404, the deploy has not run
-  yet — see `README.md` → Deploy (`scripts\deploy_agentgrade.py`, free GitHub Pages).
+- Live conformance log: `open-agentic-web/tools/conformance_live_PASS.txt` — **PASS** against
+  the live URL (102 lines, 2027-01-01 17:06 UTC; published files + page checks P1/P3/P6 pass;
+  P2 INFO no key; P4 INFO stale expectedVersion; P5 WARN warn-only).
 
 ## Step 2 — Record + upload the demo video (< 2:00, public YouTube)
 

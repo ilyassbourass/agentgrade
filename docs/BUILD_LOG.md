@@ -26,8 +26,8 @@ a summary record reconstructed from the artifacts and command outputs (not a raw
 ## Timeline (UTC, 2027-01-01)
 
 All times are UTC on 2027-01-01 and come from file mtimes (`LastWriteTimeUtc`) in
-`open-agentic-web/` (checked 16:40Z, 16:50Z and 16:56Z; the docs revisions at 16:48–16:49Z
-and 16:55–16:56Z are listed below).
+`open-agentic-web/` (checked 16:40Z, 16:50Z and 16:56Z; the docs revisions at 16:48–16:49Z,
+16:55–16:56Z and 17:06–17:0xZ are listed below).
 
 | Time (UTC) | Step | Evidence (mtime) |
 |---|---|---|
@@ -42,7 +42,8 @@ and 16:55–16:56Z are listed below).
 | 16:45–16:50 | Fresh-context verifier round 1 (`verdicts/track6_oaw_site_submit.md`, 16:47:46Z): **FAIL** — site code, tests, hashes and local Stage 1 PASS confirmed genuine; 6 defects in docs/deploy plan (false P4 wording, overstated check list, non-working deploy command, wrong timeline, unqualified live URL, missing S2 WARN mention). Docs revised at 16:48–16:49Z (README 16:48:31Z, SUBMISSION_CHECKLIST 16:49:04Z, BUILD_LOG 16:49:27Z); round-2 request `track6_oaw_site_submit_r2.json` 16:49:52Z | mtimes, verdict files |
 | 16:53–16:54 | Headless-Chrome (Playwright, local `scripts\shot_site.py`) captured `docs/screenshots/02-audit-report.png` (16:53:55Z; AgentGrade auditing itself → 97 / A+, S2 WARN + S1 PASS) and `docs/screenshots/03-assistant.png` (16:53:57Z; Ask AgentGrade + AI model settings, no key) | mtimes |
 | 16:55–16:56 | Verifier round 2 (`verdicts/track6_oaw_site_submit_r2.md`, 16:55:08Z): **FAIL** on 4 small defects — deploy helper gate read the round-1 verdict file (so Option A could not run after a PASS), tagline was 142 chars for a 140-char field, this timeline's revision row said ~17:00, "strips credentials" wording. Fixed at 16:55:42Z (gate now picks the newest `verdicts\track6_oaw_site_submit*.md` and requires `VERDICT: PASS`; tagline 139 chars; timeline/wording fixed; 02/03 screenshots marked captured in the checklist); round-3 request `track6_oaw_site_submit_r3.json` | mtimes, verdict files |
-| after round-3 PASS | Deploy to GitHub Pages (`ilyassbourass/agentgrade`) → live conformance run (`tools/conformance_live_PASS.txt`) | `scripts/deploy_agentgrade.py` |
+| 17:00–17:06 | Round-3 verifier (`verdicts\track6_oaw_site_submit_r3.md`, 17:00:51Z) → **VERDICT: PASS**. Ran `scripts\deploy_agentgrade.py` de-elevated (`tools\delev_run.ps1` → `scripts\deploy_run.cmd`, started 17:01:16Z): staged `deploy_repo\` (site/ contents + README.md + docs/ + .nojekyll), git init/commit `b67a831`, created **PUBLIC** repo `ilyassbourass/agentgrade` (pushed 17:01:32Z), enabled GitHub Pages (main, /), live `agent-manifest.json` 200 with `Access-Control-Allow-Origin: *` at ~17:02Z, then live judges' conformance run against https://ilyassbourass.github.io/agentgrade/ → **Result: PASS** (102 lines, `tools\conformance_live_PASS.txt`, 17:06:12Z) | `logs_track6\deploy_agentgrade_run.txt`, `tools\conformance_live_PASS.txt` |
+| 17:06–17:0x | Docs updated to record the live deploy and live PASS (README.md live URL + live conformance section, SUBMISSION_CHECKLIST.md status + Step 1, this BUILD_LOG row); updated README.md + docs/ (incl. this line) copied into `deploy_repo\` and committed/pushed to `ilyassbourass/agentgrade` main; final verifier round 4 requested (`track6_oaw_site_submit_r4.json`) | mtimes; `git -C deploy_repo log` |
 
 ## What the AI wrote vs. reused
 
@@ -73,6 +74,15 @@ and 16:55–16:56Z are listed below).
   not exercised; P4 can fail per `page_rules.mjs` — confirm/decline is covered by the unit
   tests). P5 `page.partner` WARN (the audited site's manifest is fetched before asking; per
   `criteria.mjs` this rule only warns).
+- Live judges' check: `tools/conformance_live_PASS.txt` (102 lines, 17:06:12Z) → `Result: PASS.
+  The files and the page meet the Stage 1 criteria.` Published-file checks S1, **S2 PASS**
+  (HTTPS), M1–M5, L1, N1–N12, F1, R1 PASS; page checks P1, P3, P6 PASS; P2 INFO (skipped, no
+  `CONFORMANCE_OTARI_API_KEY`); P4 INFO (scripted `publish_to_roll` refused on stale
+  `expectedVersion`, nothing sent); P5 WARN (warn-only).
+- Live copies vs working tree: git normalized line endings on commit for two files —
+  `audit-engine.js` served live is 33,451 B (1 CRLF→LF in the working tree's 33,452 B) and
+  `assistant.css` is 4,995 B (95 CRLF→LF in 5,090 B). The other 8 baseline files are
+  byte-identical live (sha256 match). The live conformance PASS was run against the live copies.
 - Whole-tree hash baseline (sha256 first 16 hex, bytes): `index.html` 950E5F031016E59A
   (7265), `app.js` F27A596123966514 (18929), `audit-engine.js` A62E8B9EAF823643 (33452),
   `styles.css` E7141AFBA7BCE41E (15671), `assistant.css` 6BDFF06C50C91C0E (5090),
@@ -84,8 +94,11 @@ and 16:55–16:56Z are listed below).
     defects only (site code, tests, hashes and local Stage 1 PASS confirmed genuine); fixed.
   - round 2 (`verdicts\track6_oaw_site_submit_r2.md`, 16:55:08Z) → **FAIL** on 4 small defects
     (deploy gate path, 142-char tagline, timeline row time, wording); fixed at 16:55:42Z.
-  - round 3 requested in `verify_requests\track6_oaw_site_submit_r3.json` — PASS (newest
-    verdict starts with `VERDICT: PASS`) is required before the deploy script will run.
+  - round 3 (`verdicts\track6_oaw_site_submit_r3.md`, 17:00:51Z) → **VERDICT: PASS** (defects:
+    none) — this PASS unblocked the deploy (gate requires the newest verdict to start with
+    `VERDICT: PASS`).
+  - round 4 requested in `verify_requests\track6_oaw_site_submit_r4.json` to confirm the live
+    deploy, the live conformance log and the post-deploy doc/status updates.
 
 ## Safety / honesty notes
 
